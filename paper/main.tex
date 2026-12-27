@@ -1,0 +1,421 @@
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=-1
+\pdftrailerid{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\title{Four Alternating Spots Maximize Zero-Dipole Open Magnetic Flux for Every Radius $R > 1$ (PC-90985)}
+\author{Bo Chen\\University of Hong Kong}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We resolve OpenPhysics Commons problem PC-90985 for every source-surface radius $R > 1$ without any lower cutoff on $R - 1$: $M_R = W_R$, and the maximizing real signed finite Borel measures on $S^2$ are precisely the alternating four-spot squares up to rotation and polarity. More generally, the theorem holds for every smooth zonal kernel $K$ on $[-1,1]$ with $K^{(n)} \ge 0$ for all $n \ge 0$ and $K''(0) > 0$. Part~I decomposes $K(t) = L(t) + 2\sum_{n \ge 10\text{ even}} a_n t_+^n$ into a strictly convex remainder $L$ with degree-8 even part and positive-part high powers, and establishes equality classification among arbitrary Borel measures. Part~II proves the alternating-square bound directly for all even positive-part powers $t_+^n$ ($n \ge 10$) and all equal-mean probability laws. Part~III certifies the four low-degree chord inequalities ($j = 1, 2, 3, 4$) via exact polynomial positivity over $87{,}880$ integer coefficients, independently verified by two separate SymPy scripts.
+\end{abstract}
+\tableofcontents
+\part{Zero Dipole in the PFSS Shell for Every Radius}
+\textbf{Claim for PC-090985.} For every \(R>1\) we have \(M_R=W_R\). The maximizing real signed finite Borel measures are precisely the alternating squares, up to rotation and polarity. All integrals use probability area on \(S^2\).
+
+More generally the conclusion holds for every smooth function \(K\) on \([-1,1]\) whose derivatives of all orders are nonnegative, with \(K''(0)>0\).
+
+This proof uses the heat representation in Zhang and Cui's proposal \#8851 \S \S 4--5 and Soga's corrected chord estimate method from \#9614 \S \S 1--3. The latter gives the result for \(R\ge2\). Here we use a different decomposition into a convex remainder and positive-part powers. HIGH.md treats the powers directly for any two laws. LOW.md and scripts/low.py verify the four finite chord estimates needed for the remainder. These are the only three accompanying files required.
+
+\section{Derivative signs}
+
+Let \(h=\log R\) and write
+\[
+D(\lambda)=\cosh(h\nu)+\frac{\sinh(h\nu)}{2\nu},
+ \qquad \nu^2=\lambda+\tfrac14 .
+\]
+Then \(D(0)=e^{h/2}\) and the kernel in the question is
+\[
+K(t)=\sum_{j\ge0}(2j+1)\frac{D(0)}{D(j(j+1))}P_j(t).
+\]
+We recall why all derivatives are positive. The entire function \(D\) has order at most \(1/2\). It is the endpoint value of \(v''=\nu^2v\), \(v(0)=1\), \(v'(0)=1/2\). At any zero,
+\[
+-\nu^2\int_0^h |v|^2=\int_0^h |v'|^2+\tfrac12.
+\]
+Hence the zeros are \(-(a_k^2+1/4)\), where \(\tan(ha_k)=-2a_k\) has one simple root in each interval \((k+1/2)\pi<ha_k<(k+1)\pi\), \(k\ge0\). Hadamard factorization gives
+\[
+\frac{D(0)}{D(\lambda)}
+ =\prod_{k\ge0}\frac{a_k^2+1/4}{a_k^2+1/4+\lambda}
+ = E e^{-\lambda T}\qquad(\lambda\ge0)
+\]
+for the sum \(T\) of independent exponential variables of rates \(a_k^2+1/4\). It is almost surely positive and finite.
+
+Thus \(K(t)=E H_2(T,t)\) for the zonal heat kernel with probability area. For the \(d\)-sphere and \(\alpha=(d-1)/2\), its degree-\(j\) terms are
+\[
+e^{-j(j+d-1)s}\frac{j+\alpha}{\alpha}C_j^\alpha(t).
+\]
+The Gegenbauer derivative formula gives \(\partial_t H_d(s,t)=(d+1)e^{-ds}H_{d+2}(s,t)\). Iterate at positive times and use positivity of the heat kernel on every connected sphere. All fixed derivative orders pass through the expectation, because the averaged multipliers decay exponentially in \(j\) and the Legendre derivative suprema grow at most polynomially by Markov's inequality.
+
+\section{The convex remainder}
+
+Write \(a_n=K^{(n)}(0)/n!\). We have \(a_n\ge0\) and
+\(K(t)=\sum_{n\ge0}a_n t^n\), uniformly with two derivatives on \([-1,1]\).
+For completeness, for \(0<t<1\) the Taylor remainder after degree \(N-1\) is bounded by \(t^{N-1}K(1)\). Compare its integral formula with that at 1 using \(t-s\le t(1-s)\) for \(0\le s\le t\). At \(-t\) its magnitude can only decrease, since \(K^{(N)}(-s)\le K^{(N)}(s)\). The coefficients sum to \(K(1)\) by monotone convergence. Apply the same argument to \(K'\) and \(K''\).
+
+Define
+\[
+L(t)=K(t)-2\sum_{\substack{n\ge10\\n\ {\rm even}}}a_n t_+^n .
+ \tag{1}
+\]
+The factor two removes the high even part exactly. Thus
+\[
+L_e(t)=\frac{L(t)+L(-t)}2=a_0+a_2 t^2+a_4 t^4+a_6 t^6+a_8t^8.
+\]
+The point of taking positive-part powers is that \(L\) is still convex. For \(t\le0\), \(L''(t)=K''(t)\ge0\). For \(t\ge0\),
+\[
+L''(t)=2L_e''(t)-K''(-t)\ge 2K''(0)-K''(-t)\ge K''(0)>0.
+\]
+In fact \(L\) is strictly convex. The analytic function \(K''\) cannot vanish on any open subinterval of \((-1,0)\), since \(K''(0)>0\).
+
+\section{Apply the four chord bounds}
+
+Write \(\mu=(P-N)/2\) with probability laws \(P,N\) of the same mean. The positive and negative parts of the measure in the question provide such laws. Denote the flux with kernel \(H\) by \(F_H(P,N)\) and the square value by \(W_H\).
+
+It suffices for the \(L\) comparison to treat laws with a total of at most five atoms. Here is the reduction from \#8851 \S 3. For any laws, fix the sign \(\psi\) of the output for \(L\), choosing zero at zero. Take a probability measure on two labeled spheres with weights \(P/2,N/2\). Match the means of \(\epsilon,\epsilon x\) and
+\[
+\epsilon\int \psi(y)L(x\cdot y)\,d\omega(y)
+\]
+by a finite probability using Carath\'eodory's theorem. Here \(\epsilon=\pm1\) is the label. The last function is continuous. We may also match any one extra continuous test function. On this finite support, if the columns \((1,\epsilon,\epsilon x)\) are dependent, decompose the weight vector along a null direction into a convex combination of its two feasible endpoints. Each endpoint has smaller support. Repeat until each resulting pair has at most five atoms. The original signed test average is the average of theirs, each bounded by its flux.
+
+In a finite pair, shared atoms can be canceled and the surviving masses renormalized, which only increases positive flux. A zero output is strictly suboptimal since \(W_L>0\). For disjoint supports neither law can be a single atom, by strict convexity of the unit ball. One law thus has two atoms \(p,q\), and we may take it to be \(P\). Set \(c=(p+q)/2\). For \(N\)-atoms \(n\), use the notation of LOW.md \S 1. The affine interpolant averages to the same value under both laws. Consequently
+\[
+F_L(P,N)\le \pi^{-1}E_{n\sim N}J_L(p,q,n).
+\]
+Convexity fixes the sign of each residual and inversion removes the odd part, so \(J_L=\sum_{j=1}^4 a_{2j}J_{H_j}/(2j+1)\), where \(H_j(t)=(2j+1)t^{2j}\). By (L1) in LOW.md, the average is at most \(J_{L,*}\). Indeed the coefficient of the correction depends only on \(|c|^2\) and \(E_N c\cdot(n-c)=0\).
+For the square the residuals of the two third points agree in sign, so \(J_{L,*}/\pi=W_L\).
+
+Since \(a_2>0\), the strict gap in (L1) forces \(q=-p\) and \(n\perp p\) at equality. The residual signs must also agree almost everywhere for all atoms. By strict convexity they are the signs of \((n\cdot y)^2-(p\cdot y)^2\). For nonparallel \(n,n'\), take \(y\) proportional to \(n+\lambda p\) with \(|n\cdot n'|<\lambda<1\) to see disagreement on an open set. Therefore the other law is also antipodal. The two means agree only for uniform weights.
+
+For arbitrary equality laws every finite component in the reduction must maximize the same signed test. Hence it is a square of output sign \(\psi\) almost everywhere. This determines the signed square uniquely. The two separating great circles are detected as the points whose every neighborhood has both signs on sets of positive area. Their two normals recover the bisecting axes, and the sign fixes the polarity. Since the additional continuous test function in the reduction is arbitrary, the original laws equal this square.
+
+\section{Reassemble the complete kernel}
+
+For every convex summand \(H\) in (1) the square output is
+\[
+\frac12\big(H_e(e_1\cdot y)-H_e(e_2\cdot y)\big).
+\]
+Since the even part is nondecreasing in the absolute argument, all summands have the same weak sign at every \(y\). By the triangle inequality, \S 3, and HIGH.md,
+\[
+\begin{aligned}
+ F_K(P,N)&\le F_L(P,N)+2\sum_{\substack{n\ge10\\n\ {\rm even}}}a_n F_{t_+^n}(P,N)\\
+ &\le W_L+2\sum_{\substack{n\ge10\\n\ {\rm even}}}a_n W_{t_+^n}=W_K .
+ \end{aligned}
+\]
+Uniform convergence justifies passage to the full kernel. Equality forces equality in \S 3. This proves the claim.
+
+\part{Positive-Part Even Powers $t_+^n$ for All $n \ge 10$}
+Let \(P,N\) be probability measures on the real unit sphere in three dimensions with the same vector mean \(m\). For \(n=10,12,\ldots\) put \(K(t)=t_+^n\). Write \(d\omega\) for probability area.
+
+\textbf{Claim.} The quantity
+\[
+\frac12\int |E_P K(p\cdot y)-E_N K(q\cdot y)|\,d\omega(y)
+\]
+is at most its value on the uniform antipodal pairs of two perpendicular axes. No restriction on the supports is needed.
+
+We give an elementary proof. Throughout, independent \(p,q\) have laws \(P,N\). Use the notation
+\[
+u=p\cdot y,\quad v=q\cdot y,\quad \mu=m\cdot y,\quad
+ c=p\cdot q,\quad M=|m|^2,\quad
+ \alpha=m\cdot p,\quad\beta=m\cdot q,\quad H=\alpha+\beta,\quad D=\alpha-\beta.
+\]
+Then \(E c=M\), \(E H=2M\), and
+\[
+\frac{H^2}{2(1+c)}+\frac{D^2}{2(1-c)}\le M. \tag{1}
+\]
+We work first with \(-1<c<1\). Inequalities for a fixed pair extend to coincident and opposite directions by continuity.
+
+\section{Angular integrals and the range of the mean}
+
+Use the following common normalization for all integrals over \(y\),
+\[
+[f]=\frac{\pi}{C_n}\int f\,d\omega,\qquad C_n=\int_0^1(1-z^2)^{n/2}\,dz .
+\]
+For functions homogeneous of degree \(n\) in the two projections onto the span of \(p,q\), this gives half the angular integral in that plane. Write
+\[
+\theta=\arccos c,\quad \ell=\cos(\theta/2),\quad a=2^{-n/2},\quad
+ S(c)=\frac{\sin\theta}{n}\ell^n,\quad Q=I+S ,
+\]
+\[
+I(c)=[\min(u_+^n,v_+^n)]=\int_{\theta/2}^{\pi/2}\cos^n x\,dx .
+\]
+Indeed one half of the positive wedge has unit-radius projections
+\(u=\cos x\), \(v=\cos(x-\theta)\), \(x\in[\theta/2,\pi/2]\), with \(u\le v\).
+The other half interchanges the projections. Subscripts zero on functions denote evaluation at \(c=0\).
+
+The mass of either output is fixed. We may minimize their overlap, the integral of their pointwise minimum. Its normalized square value is \(2I_0\), by splitting according to the signs of the two orthogonal projections. For general laws the overlap is at least \(E I(c)\ge I(M)\) by concavity of the minimum and convexity of \(I\). Indeed
+\[
+I'=\frac{a(1+c)^{n/2}}{2\sqrt{1-c^2}}
+\]
+is increasing on \((-1,1)\). Also \(I_0\le a/n\), by inserting \(\tan x\ge1\) in the defining integral. If \(M\ge 3/(2n)\), then
+\[
+I(M)-I_0\ge \frac a2\int_0^{3/(2n)}(1+nc/2)\,dc
+ =\frac{33a}{32n}>I_0 .
+\]
+Henceforth assume \(0\le M\le3/(2n)\le 3/20\).
+
+\section{Reweight the pair before taking the absolute value}
+
+Put \(s=1-c+M\) and define
+\[
+A=u_+^{n-1}\big((s+D)u+v-\mu\big),\qquad
+ B=v_+^{n-1}\big((s-D)v+u-\mu\big).
+\]
+For fixed \(p\) we have \(E_N A=u_+^n\). For fixed \(q\) we have \(E_P B=v_+^n\).
+Thus the normalized overlap is at least \(E[\min(A,B)]\).
+This is exact for the square. There \(c=M=0\), and
+\[
+A-B=(u+v)(u_+^{n-1}-v_+^{n-1})
+\]
+has the weak sign of \(u^2-v^2\), which does not depend on either choice of antipode.
+
+The negative part of \(A\) is easy to control. Its bracket is
+\((1+M-\beta)u+(\Pi_{p^\perp}(q-m))\cdot y\).
+The transverse vector has length at most \(\sqrt{1+M-2\beta}\le1+M-\beta\).
+By rotation, \([A_-]\le (1+M-\beta)Z\), where \(Z=[(u_+^{n-1}(u+w))_-]\) for the projection \(w\) onto any unit vector orthogonal to \(p\).
+This follows pointwise after rotation since \(u>0\) wherever a negative contribution occurs.
+Consequently \(E([A_-]+[B_-])\le2Z\).
+
+Write \(G=[\min(A_+,B_+)]\). At a square pair \(A,B\) cannot both be negative, and \(G=Q_0\), as also follows below. Since
+\(\min(A,B)\ge\min(A_+,B_+)-A_--B_-\), it suffices to prove \(EG\ge Q_0\).
+We shall show the pointwise bound
+\[
+G\ \ge\ Q_0+a c-\frac{H Q_0}{2}-(a-Q_0)M . \tag{2}
+\]
+The last three terms average to zero.
+
+\section{Costs of replacing the minimum}
+
+On the two halves of the positive wedge, first take \(A\) when \(u\le v\), and \(B\) when \(v<u\). Put the integrand equal to zero elsewhere. Denote its normalized integral by \(G_b\). Conditional on \(u,v\), the mean of \(\mu\) under probability area is
+\[
+\frac{H(u+v)}{2(1+c)}+\frac{D(u-v)}{2(1-c)}.
+\]
+Interchanging the projections in one half cancels the \(D\) terms. In the angular parametrization,
+\(\int_{\theta/2}^{\pi/2}\cos^{n-1}x\,\cos(x-\theta)\,dx=cI+S\).
+It follows that
+\[
+G_b=Q+M I-\frac{H V}{2},\qquad V=I+\frac{S}{1+c}. \tag{3}
+\]
+In particular the choice on the wedge is exact when \(c=M=0\).
+
+We claim
+\[
+G\ge G_b-\frac{aM}{10}
+ -\min\left\{\frac{M S}{s-|D|},\, |D| I\right\}. \tag{4}
+\]
+Here \(s-|D|\ge 1-c+M-\sqrt{2(1-c)M}\ge(1-c)/2\).
+On the half \(0<u\le v\), put \(k=v/u\) and \(\lambda=(n-2)/(n-1)\).
+For \(\mu\le\lambda u\),
+\[
+\frac{B-A}{u^n}
+ =(s-D)(k^n-1)-2D+k^{n-1}-k-\frac\mu u(k^{n-1}-1)
+ \ \ge\ n(s-D)(k-1)-2D .
+\]
+The last step uses \(k^{n-1}-1\ge(n-1)(k-1)\).
+The loss relative to \(A\) is therefore bounded by \(u^n[2D-n(s-D)(k-1)]_+\).
+Only the half with positive signed \(D\) can contribute, as the other half has \(D\) replaced by \(-D\). Extending this nonnegative majorant over the entire half gives at most \(|D|I\).
+Alternatively \(k=c+\sin\theta\tan x\), \(dx/dk=\cos^2 x/\sin\theta\), so its integral is at most
+\[
+\frac{\ell^{n+2}}{2\sin\theta}\int_1^\infty [2|D|-n(s-|D|)(k-1)]_+\,dk
+ =\frac{D^2 S}{2(1-c)(s-|D|)}
+ \le\frac{M S}{s-|D|}.
+\]
+
+For the omitted region \(\mu>\lambda u\), necessarily \(0<u<z_*=\sqrt M/\lambda\le .44\).
+Bounding the minimum by zero from below costs at most
+\(u^{n-1}(1+(s+|D|-\lambda)u)\) there. Use the uniform projection density \(1/2\) separately for the two halves. Since \(s+|D|-\lambda\le2+3/20+2\sqrt{3/20}-8/9<11/5\), the cost is at most
+\[
+\frac{\pi}{C_n}z_*^n\left(\frac1n+\frac{11z_*}{5(n+1)}\right)
+ \le 1.8 z_*^n \le \frac{aM}{10}.
+\]
+Indeed \(\pi/C_n\le .9n\) from \(C_{10}=256/693\) and \(C_{n+2}/C_n=(n+2)/(n+3)\).
+Also \(1.8(2(9/8)^2)^5(3/20)^4<.1\), and each increase of \(n\) by two introduces a factor at most \(2(9/8)^2(3/20)<1\) in this bound. This proves (4).
+
+\section{Prove the tangent bound}
+
+Write \(d=(Q-Q_0)/a\), \(z=\sqrt M\le\sqrt{.15}<.388\), \(h=1/2+1/n\le.6\). Direct differentiation gives
+\[
+d'=\frac{(1+c)^{n/2}(1-hc)}{\sqrt{1-c^2}},\qquad
+ \frac{V'}{Q'}=\frac{1-1/n}{(1+c)(1-hc)}.
+ \tag{5}
+\]
+Because \(V_0=Q_0\le 2a/n\le .2a\), it suffices by (3)--(4) to check
+\[
+d-c+.7 z^2
+ \ \ge\ \frac{|H|}{2a}|V-V_0|+
+ \frac1a\min\left\{\frac{M S}{s-|D|},\, |D| I\right\}. \tag{6}
+\]
+For \(c\le-.3\), use (2) directly. Its right side is negative since
+\(Q_0/a\le.2\) and \(|H|\le\sqrt{2(1+c)M}<.5\).
+
+For \(-.3\le c\le0\), (5) gives \(d'\le(1+c)^4\le1+2c\).
+For the first inequality use \((1+c)(1-.6c)\le\sqrt{1-c^2}\), which follows by squaring on this interval. For the second expand the fourth power.
+Thus \(d-c\ge c^2\) and \(|d|\le |c|\).
+The first term on the right of (6) is at most
+\(z|d|/\sqrt{2(1+c)}\le z|c|\) by (1) and (5).
+The second is at most \(.2 z^2\), since \(S\le a/n\) and \(s-|D|\ge1/2\). This proves (6).
+
+For \(0\le c\le1\), (5) gives
+\[
+d'\ge(1+c)^5(1-.6c)\ge1+4.4c+7c^2,\qquad
+ d\ge c+2.2c^2+(7/3)c^3 . \tag{7}
+\]
+The omitted terms in the product sum to \(c^3(4-c-2c^2-.6c^3)\ge0\).
+
+If \(0\le c\le1/4\), then \(V'/Q'\le1\) on \([0,c]\). The first term in (6) is at most \(.8zd\). Also \(s-|D|\ge .75+.15-\sqrt{2(.75)(.15)}>.4\), by monotonicity in \(1-c\) and \(M\) on this range.
+Since \(I'\ge Q'/2\), we have \(S/a\le .1+d/2\).
+After subtracting the right side, the left side of (6) is at least
+\[
+(1-.8z-1.25z^2)d-c+.45z^2\ge c^2-1.3zc+.45z^2\ge0 .
+\]
+Indeed the coefficient of \(d\) is at least \(1/2\) and at least \(1-1.3z\).
+
+Finally take \(1/4\le c<1\). By (1) the right side of (6) is at most
+\[
+z\sqrt{\frac{1+c}{2}\left(\frac{V-V_0}{a}\right)^2
+                  +2(1-c)\left(\frac I a\right)^2}.
+\]
+On \(1/4\le c\le1/2\) we have \(V-V_0\le ad\) and
+\(I/a\le .1+(5/7)d\le .96d\), by (5), (7) and \(I'/Q'=1/(2(1-hc))\).
+The bound is therefore at most \(1.47zd\).
+On \(1/2\le c<1\) we have \(V-V_0\le1.25ad\), since \((1+c)(1-hc)\ge.8\) on the whole positive interval. Also \(I/a\le .2+d\le1.15d\) by (7).
+Hence the bound is at most \(1.70zd\).
+
+For \(b=1.47\) and \(1.70\) on the respective intervals, check
+\((1-bz)d-c+.7z^2\ge0\).
+Its derivative in \(z\) is negative by the lower bound for \(d\) at the left endpoint. At \(z=.388\) its derivative in \(c\) is positive by (7). Substituting the left endpoint into (7) gives a lower bound exceeding \(.03\) in either case.
+This proves (2) and the claim.
+
+\part{Certified Chord Inequalities for the Four Low Even Powers}
+The secant, angular formulas and rational envelope for square roots come from Yohtaro Soga's solution \#9614, \S \S 1--3. The four individual monomials, corrections and certificate here replace the Legendre prefixes of that work. We give the interface with the high powers in \S 4.
+
+\section{Statement}
+
+Use probability area \(d\omega\). For distinct \(p,q,n\) on the unit sphere, let \(c=(p+q)/2\). For a real \(C^1\) kernel \(H\), let \(L_y^H\) interpolate \(H\) at \(p\cdot y,q\cdot y\), using the tangent line if the arguments agree. Set
+\[
+J_H(p,q,n)=\frac\pi2\int |H(n\cdot y)-L_y^H(n\cdot y)|\,d\omega(y).
+\]
+A star subscript denotes the value for \(q=-p,\ n\perp p\). On the plane of the three points take coordinates
+\[
+p=(\sqrt w\,s,\sqrt w\,b,d),\quad q=(-\sqrt w\,s,\sqrt w\,b,d),
+ \quad n=(\sqrt w\cos\beta,\sqrt w\,v,d)
+\]
+with \(w=1-d^2,\ s=\sqrt{1-b^2},\ v=\sin\beta>b\). Put
+\[
+z=|c|^2=1-w(1-b^2),\quad c\cdot(n-c)=wb(v-b),\quad
+ E=(1-w)+(1-v)+b^2.
+\]
+For \(H_j(t)=(2j+1)t^{2j}\) and \(1\le j\le4\),
+\[
+J_{H_j,*}-J_{H_j}-C_j(z)wb(v-b)\ \ge\ E/1000.                 \tag{L1}
+\]
+
+\begin{center}\small\begin{tabular}{l|l|l}\hline
+\(j\) & \(J_{H_j,*}\) & \(C_j(z)\) \\
+\hline
+1 & \(2\) & \(2+z/2\) \\
+2 & \(8/3\) & \(6z\) \\
+3 & \(44/15\) & \(-4/5+9z/2+5z^2\) \\
+4 & \(64/21\) & \(-128/105+3z+11z^2\) \\
+\hline\end{tabular}\end{center}
+
+Only \(z\) has to be common to all the third points. Their circle planes can differ.
+
+\section{Polynomial form}
+
+For any convex \(H\) the signed secant residual has sign \(S=\operatorname{sgn}(((n-p)\cdot y)((n-q)\cdot y))\) wherever the residual is nonzero. Affine interpolation or tangency is linear in \(H\). Thus \(J_H\) is linear on this cone and equals \(J_{H_{\rm even}}\) by inversion of \(y\).
+
+Write \(y=(\sqrt{1-u^2}\cos\theta,\sqrt{1-u^2}\sin\theta,u)\) for uniform \(u\in[-1,1]\) and uniform independent angle. The coefficient of \(\cos(2\ell\theta)\) in the \(u\)-average of \(H_j(d u+\sqrt{w(1-u^2)}\cos\theta)\), for \(1\le\ell\le j\), is
+\[
+A_{j\ell}(w)=\sum_{i=\ell}^j {j\choose i}w^i(1-w)^{j-i}
+                  \frac{2{2i\choose i-\ell}}{{2i\choose i}}.          \tag{L2}
+\]
+Indeed the factor multiplying \(w^i(1-w)^{j-i}\cos^{2i}\theta\) before taking the Fourier coefficient is
+\[
+(2j+1){2j\choose 2i}\int_0^1 u^{2j-2i}(1-u^2)^i\,du
+ = {j\choose i}4^i/{2i\choose i},
+\]
+by integration by parts. The angle-independent term cancels in interpolation.
+
+For the Chebyshev polynomials \(T_k,U_k\) of the first and second kinds, set
+\[
+\begin{aligned}
+ H_\ell^{\rm aux}&=(v-b) U_{2\ell-1}(b)/b,\\
+ B_\ell&=\frac{U_{\ell-1}(b)}{\ell}
+ [(1+U_{2\ell-2}(b))T_\ell(v)-U_{2\ell-1}(b)T_{\ell-1}(v)]\\
+ &\quad-2bH_\ell^{\rm aux}\sum_{k=1}^{\ell-1}U_{k-1}(b)T_k(v)/k .
+\end{aligned}
+\]
+The first quotient is polynomial after cancellation. Write \(G=s+b\arcsin b\). Then
+\[
+J_{H_j}=s\sum_\ell A_{j\ell}(B_\ell-H_\ell^{\rm aux})
+             +G\sum_\ell A_{j\ell}H_\ell^{\rm aux}.                   \tag{L3}
+\]
+For clarity, \(S=\operatorname{sgn}(\sin(2\theta-\beta)-b)\) off a null set. With \(\alpha=\arcsin b\), a single frequency contributes the \((\pi/2)S\)-weighted average of
+\[
+\cos(2\ell(\theta-\beta))-\cos(2\ell\alpha)\cos(2\ell\theta)
+ -\frac{\sin(2\ell\alpha)}{s}\big(\cos\beta+(v-b)\tan\theta\big)\sin(2\ell\theta).
+\]
+The weighted averages of \(1,e^{2ik\theta}\) for \(k>0\) are respectively \(-\alpha,sU_{k-1}(b)e^{ik(\beta+\pi/2)}/k\), by integrating on the positive interval from \((\beta+\alpha)/2\) to \((\beta+\pi-\alpha)/2\) modulo \(\pi\). Expanding
+\(\tan\theta\sin(2\ell\theta)=(-1)^{\ell-1}+2\sum_{k=1}^{\ell-1}(-1)^{\ell-k-1}\cos(2k\theta)-\cos(2\ell\theta)\)
+and substituting gives (L3).
+
+\section{Exact certificate}
+
+For \(d_k={2k\choose k}/[4^k(2k-1)]\), put
+\[
+s_8=1-\sum_{k=1}^8 d_k b^{2k},\qquad
+ G_8=1+\sum_{k=1}^8 d_k b^{2k}/(2k-1).
+\]
+The binomial series and \(G'=\arcsin b\) give
+\[
+s=s_8-\xi s_8(1)b^{18},\qquad
+ G=G_8+\eta(11/7-G_8(1))b^{18},\qquad 0\le \xi,\eta\le1.
+\]
+This follows by bounding each same-sign tail by its value at 1 times \(b^{18}\), with \(\pi/2<11/7\).
+
+Subtract the right side of (L1) from the left. The result is \(P_0+\xi P_1+\eta P_2\) with rational polynomial coefficients in \(w,b,v\). Convert these three polynomials to tensor Bernstein degrees \((12,64,12)\) on the two boxes with oriented coordinate intervals \([0,1],[0,\pm1],[-1,1]\). The index-\(i\) coefficient of \(r^k\) in degree \(m\) on the oriented interval from \(a\) to \(c\) is
+\[
+\sum_{h=0}^{\min(i,k)}{k\choose h}a^{k-h}(c-a)^h {i\choose h}/{m\choose h}.
+\]
+The supplied file scripts/low.py uses this matrix multiplied by a common positive denominator, acting on exact integer arrays. At each tensor index it checks \(p_0+\min(0,p_1)+\min(0,p_2)\ge0\) for the three scaled coefficients. The Bernstein basis is nonnegative on the parameter cube, proving (L1). Run with Python 3, NumPy and SymPy using the command below.
+
+~~~sh
+python3 -B low.py
+~~~
+
+\begin{center}\small\begin{tabular}{l|l|l|l|l}\hline
+\(j\) & maximum actual degrees & tests on each box & negative & zero \\
+\hline
+1 & 2, 19, 1 & 10985 & 0 & 2 \\
+2 & 2, 22, 2 & 10985 & 0 & 2 \\
+3 & 3, 25, 3 & 10985 & 0 & 2 \\
+4 & 4, 28, 4 & 10985 & 0 & 2 \\
+\hline\end{tabular}\end{center}
+
+\section{Application to the residual kernel}
+
+Use the positive heat representation of Zhang and Cui in the proposal \#8851, also given in \#9614. The Legendre series is analytic in a neighborhood of \([-1,1]\) for fixed \(R>1\). Repeated differentiation of the heat kernel raises the dimension by two and multiplies by a positive factor. Each interchange with the mixture is valid by the full multiplier series times a polynomial bound on the differentiated Legendre polynomials at each fixed order. In particular \(K^{(m)}(t)>0\) for every \(m\ge0\) on \([-1,1]\). For \(a_n=K^{(n)}(0)/n!\), Taylor's inequality gives \(\sum_{n=0}^N a_n\le K(1)\), so the power series is analytic on the unit disk. It agrees with \(K\) on the real open interval by analytic continuation. Taking increasing positive \(t\) to 1 in the differentiated series gives \(\sum n(n-1)a_n=K''(1)\). Hence convergence on \([-1,1]\) holds through two derivatives uniformly and absolutely.
+
+As proposed by the high-power argument, remove the one-sided even powers
+\[
+H(t)=K(t)-2\sum_{j\ge5} a_{2j}(t_+)^{2j}.
+\]
+For \(t\le0\) we have \(H''=K''>0\). For \(t\ge0\),
+\[
+H''(t)=2\sum_{j=1}^4 (2j)(2j-1)a_{2j}t^{2j-2}-K''(-t)
+      \ \ge\ 2K''(0)-K''(-t)\ \ge\ K''(0)>0.
+\]
+Thus (L3) applies via the even part \(H_{\rm even}=a_0+\sum_{j=1}^4 a_{2j}t^{2j}\), while the signed source itself need not be even. Summing (L1) with weights \(a_{2j}/(2j+1)\) proves the strict corrected secant inequality for \(H\).
+
+For a chord-supported positive probability law and an opposite probability law with the same vector mean, interpolation cancels exactly after averaging. The weighted correction also cancels since the mean is on the chord and \(c\) is perpendicular to it. The resulting bound is the square value, with strictness unless each third point has \(E=0\). In the latter case \(q=-p\) and each third point is perpendicular to \(p\). Equality in the integrated triangle inequality for the strictly convex residual requires these points to lie on one diameter. Indeed two nonparallel such points have residual signs \(\operatorname{sgn}((n\cdot y)^2-(p\cdot y)^2)\) that differ on an open set, as seen using \(y\) proportional to \(n+\lambda p\) with \(|n\cdot n'|<\lambda<1\). Equal means then give the alternating square.
+
+For every convex summand, at the alternating square the two third points have the same residual sign, independent of the kernel. Thus the square flux of the full sum is exactly the sum of the square fluxes. The triangle inequality and the high-power bounds for the removed terms complete the comparison on chord-supported competitors whenever those high-power bounds hold. The finite-support reduction and the common-sign uniqueness argument in \#9614 \S \S 1 and 5 then apply unchanged.
+\end{document}
